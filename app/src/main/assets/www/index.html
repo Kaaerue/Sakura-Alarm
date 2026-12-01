@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#f8f6ff">
+  <title>Sakura Alarm</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon">🌸</span><span>SAKURA <b>ALARM</b></span></div>
+      <button class="icon-button" id="settingsBtn" aria-label="Settings">⚙</button>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">YOUR LITTLE MORNING COMPANION</p>
+        <h1>Wake up,<br><span>Kaaerue!</span></h1>
+        <p class="subcopy">A new day is waiting for you ♡</p>
+      </div>
+      <div class="mascot-wrap">
+        <div class="sparkle sparkle-one">✦</div>
+        <div class="mascot" role="img" aria-label="Yuki, your anime alarm companion">
+          <div class="hair-back"></div>
+          <div class="face">
+            <div class="hair-top"></div>
+            <div class="bang bang-left"></div><div class="bang bang-right"></div>
+            <div class="eye eye-left"></div><div class="eye eye-right"></div>
+            <div class="blush blush-left"></div><div class="blush blush-right"></div>
+            <div class="smile"></div>
+          </div>
+          <div class="neck"></div>
+          <div class="body"><div class="bow"></div></div>
+          <div class="flower">✿</div>
+        </div>
+        <div class="sparkle sparkle-two">✧</div>
+      </div>
+      <div class="date-pill" id="todayLabel">A lovely day awaits</div>
+    </section>
+
+    <section class="clock-card">
+      <div><p class="card-label">LOCAL TIME</p><div class="live-clock" id="liveClock">--:--</div></div>
+      <div class="clock-flower">☁️<br>🌸</div>
+    </section>
+
+    <section class="alarms-section">
+      <div class="section-heading"><div><p class="eyebrow">STAY ON SCHEDULE</p><h2>Your alarms</h2></div><span class="count" id="alarmCount">0 active</span></div>
+      <div id="alarmList" class="alarm-list"></div>
+      <button class="add-button" id="addAlarmBtn"><span>＋</span> Add new alarm</button>
+    </section>
+
+    <footer>Made with ♡ and a little magic from Yuki</footer>
+  </main>
+
+  <div class="modal-backdrop hidden" id="alarmModal">
+    <section class="modal">
+      <div class="modal-head"><div><p class="eyebrow">CREATE YOUR MOMENT</p><h2 id="modalTitle">New alarm</h2></div><button class="icon-button" id="closeModal">✕</button></div>
+      <label class="field-label" for="alarmTime">Alarm time</label>
+      <input id="alarmTime" class="time-input" type="time" value="07:00">
+      <label class="field-label">Repeat</label>
+      <div class="days" id="dayPicker">
+        <button data-day="2">M</button><button data-day="3">T</button><button data-day="4">W</button><button data-day="5">T</button><button data-day="6">F</button><button data-day="7">S</button><button data-day="1">S</button>
+      </div>
+      <label class="field-label" for="alarmLabel">Alarm label</label>
+      <input id="alarmLabel" class="text-input" maxlength="40" placeholder="Good morning, Kaaerue ♡">
+      <p class="hint">No repeat days means this alarm rings once.</p>
+      <button class="save-button" id="saveAlarm">Save alarm ♡</button>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
